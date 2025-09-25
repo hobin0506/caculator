@@ -1,5 +1,6 @@
 import sys
 from PyQt6.QtWidgets import QApplication, QMainWindow
+from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QMessageBox, QWidget, QVBoxLayout
 
 class Calculator(QMainWindow):
     """
@@ -21,6 +22,26 @@ class Calculator(QMainWindow):
         
         # 윈도우 위치와 크기 설정 (x, y, width, height)
         self.setGeometry(300, 300, 400, 500)
+
+        # 메시지 버튼 생성
+        message_button = QPushButton('메시지 보기', self)
+        
+        # 버튼 클릭 시 showMessageBox 메서드 연결 (시그널-슬롯)
+        message_button.clicked.connect(self.showMessageBox)
+
+        # QMainWindow는 레이아웃을 직접 가질 수 없으므로 중앙 위젯을 설정해야 합니다.
+        central_widget = QWidget()
+        self.setCentralWidget(central_widget)
+        
+        layout = QVBoxLayout()
+        layout.addWidget(message_button)
+        central_widget.setLayout(layout)
+
+    def showMessageBox(self):
+        """
+        "Button Clicked" 메시지를 보여주는 메시지 박스를 생성합니다.
+        """
+        QMessageBox.information(self, '알림', 'Button Clicked')
 
 
 def main():
