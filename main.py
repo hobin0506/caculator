@@ -1,6 +1,5 @@
 import sys
-from PyQt6.QtWidgets import QApplication, QMainWindow
-from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QMessageBox, QWidget, QVBoxLayout
+from PyQt6.QtWidgets import QApplication, QMainWindow, QPushButton, QWidget, QVBoxLayout, QTextEdit
 
 class Calculator(QMainWindow):
     """
@@ -23,25 +22,30 @@ class Calculator(QMainWindow):
         # 윈도우 위치와 크기 설정 (x, y, width, height)
         self.setGeometry(300, 300, 400, 500)
 
+        # 텍스트 에디터 생성
+        self.text_editor = QTextEdit()
+        self.text_editor.setReadOnly(True) # 편집 불가하도록 설정
+
         # 메시지 버튼 생성
         message_button = QPushButton('메시지 보기', self)
         
-        # 버튼 클릭 시 showMessageBox 메서드 연결 (시그널-슬롯)
-        message_button.clicked.connect(self.showMessageBox)
+        # 버튼 클릭 시 add_text_to_editor 메서드 연결 (시그널-슬롯)
+        message_button.clicked.connect(self.add_text_to_editor)
 
         # QMainWindow는 레이아웃을 직접 가질 수 없으므로 중앙 위젯을 설정해야 합니다.
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
         
         layout = QVBoxLayout()
-        layout.addWidget(message_button)
+        layout.addWidget(self.text_editor) # 텍스트 에디터를 레이아웃에 추가
+        layout.addWidget(message_button) # 버튼을 레이아웃에 추가
         central_widget.setLayout(layout)
 
-    def showMessageBox(self):
+    def add_text_to_editor(self):
         """
-        "Button Clicked" 메시지를 보여주는 메시지 박스를 생성합니다.
+        텍스트 에디터에 "Button Clicked" 텍스트를 추가합니다.
         """
-        QMessageBox.information(self, '알림', 'Button Clicked')
+        self.text_editor.append('Button Clicked')
 
 
 def main():
